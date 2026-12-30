@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.enquiries/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+arav folder/
+originals/
+review/
+checkpoint.tar

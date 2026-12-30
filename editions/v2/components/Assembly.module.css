@@ -1,0 +1,178 @@
+﻿.scene {
+  --spread: 1;
+  background: #172b38;
+  color: var(--paper);
+}
+.stage {
+  padding: 80px var(--gutter) 45px;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 55% 1fr;
+  gap: 5%;
+}
+.model {
+  display: grid;
+  place-items: center;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: min(85svh, 65vw);
+  overflow: visible;
+}
+.bay {
+  transform: translateY(calc((var(--spread) - 1) * 92px));
+}
+.part {
+  --west: #50636c;
+  --east: #2c414e;
+  --top: #89999c;
+  stroke: #c3ccca;
+  stroke-width: 0.9;
+  transform: translateY(calc(-1px * var(--lift) * var(--spread)));
+}
+.part[data-layer="0"] {
+  --lift: 0;
+}
+.part[data-layer="1"] {
+  --lift: 64;
+}
+.part[data-layer="2"] {
+  --lift: 128;
+}
+.part[data-layer="3"] {
+  --lift: 192;
+}
+.stage[data-selected="0"] [data-layer="0"],
+.stage[data-selected="1"] [data-layer="1"],
+.stage[data-selected="2"] [data-layer="2"],
+.stage[data-selected="3"] [data-layer="3"] {
+  --west: #a87d4d;
+  --east: #76553e;
+  --top: #dfbe89;
+  stroke: #ffe1af;
+}
+.copy h2 {
+  color: #e8c79c;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: clamp(30px, 5svh, 60px) 0;
+}
+.controls button {
+  font-size: clamp(14px, 1.2vw, 23px);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+  text-align: left;
+  padding-block: 14px;
+  min-height: 44px;
+  color: #c7cfd1;
+  border-bottom: 1px solid #f6f3ea45;
+}
+.controls span {
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.controls button:hover,
+.controls button[aria-pressed="true"] {
+  color: #ffe1af;
+  border-color: currentColor;
+}
+.description {
+  min-height: clamp(195px, 19vw, 420px);
+  animation: clear 0.36s;
+}
+.description h3 {
+  font-size: clamp(40px, 4vw, 90px);
+  text-wrap: balance;
+  margin-bottom: 0.36em;
+}
+.description p {
+  font-size: clamp(15px, 1.2vw, 24px);
+  max-width: 43ch;
+  text-wrap: pretty;
+  color: #d9dfde;
+  margin-bottom: 20px;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 680px) {
+  .scene {
+    height: 216svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .bay,
+  .part {
+    transition:
+      transform 0.22s ease-out,
+      stroke 0.35s;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 0;
+    padding-top: 72px;
+    padding-bottom: 16px;
+  }
+  .drawing {
+    height: min(47svh, 108vw);
+  }
+  .copy {
+    width: min(100%, 500px);
+    margin-inline: auto;
+  }
+  .controls {
+    margin: 12px 0 20px;
+  }
+  .controls button {
+    padding-block: 8px;
+  }
+  .description {
+    min-height: 135px;
+  }
+  .description h3 {
+    font-size: clamp(28px, 7.1vw, 40px);
+    margin-bottom: 8px;
+  }
+  .description p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .copy h2 {
+    font-size: 10px;
+  }
+}
+@media (max-width: 800px) and (max-height: 790px) and (orientation: portrait) {
+  .drawing {
+    height: 36svh;
+  }
+  .controls {
+    margin-block: 6px 12px;
+  }
+}
+@media (max-width: 800px) and (orientation: landscape) {
+  .stage {
+    grid-template-columns: 46% 1fr;
+  }
+  .description h3 {
+    font-size: 32px;
+  }
+  .controls button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .description {
+    animation: none;
+  }
+}

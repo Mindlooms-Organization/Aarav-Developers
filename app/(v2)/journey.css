@@ -1,0 +1,605 @@
+﻿.journey {
+  height: 340svh;
+  position: relative;
+  background: #161714;
+  color: #fcf8ee;
+}
+.journeyFrame {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+.brick,
+.brick video,
+.lines,
+.graphite,
+.elevation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.brick video,
+.brick img {
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+.brick video {
+  opacity: 0;
+}
+.brick .hasFilm {
+  opacity: 1;
+}
+.brick:after,
+.elevation:after,
+.workshop:after,
+.panorama a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #080704bd, transparent 32%),
+    linear-gradient(90deg, #08060480, transparent 50%);
+  pointer-events: none;
+}
+.lines {
+  color: #d6ad76;
+  stroke-width: 1.3;
+}
+.lines path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.graphite {
+  clip-path: inset(100% 0% 0% 0%);
+}
+.elevation {
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+}
+.openingName,
+.buildingLink {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-48%);
+}
+.openingName h1 {
+  font-size: min(9.5vw, 17svh);
+  line-height: 0.83;
+  letter-spacing: -0.04em;
+  margin: 0.22em 0 0 -0.035em;
+}
+.openingName em {
+  font-size: 0.91em;
+}
+.openingName .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.openingName i {
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  background: #dfa374;
+}
+.buildingLink {
+  font: clamp(64px, 8vw, 170px)/1 var(--serif);
+  visibility: hidden;
+}
+.buildingLink span {
+  font: 0.45em Arial;
+}
+.buildingLink small {
+  display: block;
+  font: 14px var(--sans);
+  margin-top: 18px;
+}
+.chapterBar {
+  position: absolute;
+  bottom: 5.5svh;
+  inset-inline: var(--gutter);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.chapters {
+  display: grid;
+}
+.chapter {
+  grid-area: 1/1;
+  align-self: end;
+}
+.chapter:not(:first-child) {
+  visibility: hidden;
+}
+.chapter p {
+  margin-top: 9px;
+  font-size: clamp(14px, 1.13vw, 22px);
+  max-width: 36ch;
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.jump span,
+.lightTools button:last-child {
+  border: 1px solid;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font: 20px Arial;
+}
+.distance {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: 0 0;
+  transform: scaleX(var(--distance, 0));
+  background: #c89668;
+}
+.staticStory {
+  display: none;
+}
+.family {
+  display: grid;
+  grid-template-columns: 1fr 2.6fr 0.8fr;
+  gap: 4vw;
+  padding: 7vw var(--gutter);
+  align-items: center;
+}
+.family p {
+  font: clamp(32px, 3.6vw, 86px)/1.09 var(--serif);
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+.family em {
+  color: #83562e;
+}
+
+.gallery {
+  background: #e6dfd2;
+  display: grid;
+  grid-template-columns: 60% 40%;
+  align-items: center;
+  transition:
+    background 0.6s,
+    color 0.6s;
+  scroll-margin-top: -14px;
+}
+.night {
+  background: #172737;
+  color: #fff9ea;
+}
+.bench {
+  height: clamp(570px, 88svh, 1050px);
+  position: relative;
+}
+.bench canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.bench canvas:active {
+  cursor: grabbing;
+}
+.bench > img {
+  object-fit: contain;
+  padding: clamp(76px, 7vw, 120px) 4vw 60px;
+}
+.bench button {
+  font-size: 13px;
+  min-height: 44px;
+  padding-inline: 15px;
+  border-radius: 28px;
+}
+.viewTools,
+.lightTools {
+  position: absolute;
+  top: max(5%, 54px);
+  left: 8%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lightTools {
+  left: 8%;
+  top: max(calc(5% + 62px), 116px);
+  right: auto;
+}
+.viewTools {
+  background: #faf7eb;
+  color: #222f29;
+  padding: 3px;
+  border-radius: 32px;
+}
+.viewTools [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bench .caption {
+  position: absolute;
+  bottom: 4%;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 12px;
+  pointer-events: none;
+}
+.curator {
+  padding: 90px var(--gutter) 60px 1vw;
+}
+.choices {
+  margin: 30px 0;
+}
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 0.33em 0;
+  font: clamp(34px, 3.6vw, 92px)/1.02 var(--serif);
+  border-bottom: 1px solid #887c6f60;
+}
+.choices button small {
+  font: 11px var(--sans);
+}
+.choices [aria-pressed="true"] {
+  font-style: italic;
+  color: #81532a;
+}
+.night .choices [aria-pressed="true"] {
+  color: #fed59c;
+}
+.notes {
+  animation: clear 0.55s;
+  max-width: 40ch;
+  font-size: clamp(15px, 1.14vw, 22px);
+}
+.notes p:first-child {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.curator .action {
+  margin-top: 12px;
+}
+.curator .archiveLink {
+  margin-top: 5vh;
+}
+.panorama a,
+.workshop {
+  display: block;
+  position: relative;
+  color: var(--paper);
+}
+.panorama img,
+.workshop img {
+  width: 100%;
+  height: auto;
+}
+.panorama a > div,
+.workshop > div {
+  position: absolute;
+  bottom: 9%;
+  left: var(--gutter);
+  z-index: 1;
+  right: var(--gutter);
+}
+.panorama h2,
+.industry h2,
+.clients h2 {
+  font-size: clamp(44px, 5vw, 130px);
+  margin: 12px 0;
+}
+.panorama a:after,
+.workshop:after {
+  background: linear-gradient(transparent 46%, #101311ed);
+}
+.industry {
+  background: #23221f;
+  color: var(--paper);
+}
+.workshop p,
+.plant p {
+  max-width: 39ch;
+  font-size: clamp(16px, 1.23vw, 24px);
+  margin: 16px 0;
+}
+.plant {
+  display: grid;
+  grid-template-columns: 1fr 44%;
+  gap: 9%;
+  align-items: center;
+  padding: 0 9vw 5vw;
+}
+.plant figure {
+  grid-area: 1/2;
+  margin-top: -16vw;
+  position: relative;
+  z-index: 1;
+}
+.plant figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 50% 50% 0 0;
+}
+.plant figcaption {
+  font-size: 12px;
+  margin-top: 12px;
+}
+.clients {
+  padding: 5vw var(--gutter);
+}
+.clients h2 {
+  text-align: center;
+}
+.clients > div {
+  margin-top: 2vw;
+}
+@media (max-aspect-ratio: 4/5) {
+  .journey {
+    height: 290svh;
+  }
+  .brick {
+    top: 50%;
+    height: auto;
+    bottom: auto;
+    aspect-ratio: 6/5;
+    transform: translateY(-48%);
+  }
+  .brick:after {
+    background: linear-gradient(#100e0b, transparent 20% 80%, #100e0b);
+  }
+  .journeyFrame {
+    background: #100e0b;
+  }
+  .openingName {
+    top: clamp(90px, 14svh, 180px);
+    transform: none;
+  }
+  .openingName h1 {
+    font-size: min(15vw, 8.5svh);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .openingName h1 br {
+    display: none;
+  }
+  .openingName em {
+    margin-left: 0.13em;
+    font-size: 1em;
+  }
+  .chapterBar {
+    bottom: 5svh;
+  }
+  .jump {
+    font-size: 0;
+    gap: 0;
+  }
+  .chapter p {
+    max-width: 31ch;
+  }
+  .lines {
+    width: 165%;
+    left: -49%;
+  }
+  .buildingLink {
+    top: 65%;
+  }
+  .elevation:after {
+    background: linear-gradient(transparent 32%, #070703ea);
+  }
+  .graphite img,
+  .elevation img {
+    object-position: 68% top;
+  }
+  .graphite:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 66%, #f6f3ea 87%);
+  }
+}
+@media (max-width: 850px) {
+  .family {
+    display: block;
+    padding: 56px var(--gutter);
+  }
+  .family p {
+    margin: 20px 0;
+  }
+  .gallery {
+    display: block;
+    scroll-margin-top: -12px;
+  }
+  .bench {
+    height: clamp(380px, 55svh, 650px);
+  }
+  .bench canvas {
+    height: calc(100% - 105px);
+    position: absolute;
+    bottom: 90px;
+  }
+  .viewTools,
+  .lightTools {
+    top: auto;
+    bottom: 33px;
+  }
+  .lightTools {
+    left: auto;
+    right: var(--gutter);
+  }
+  .viewTools {
+    left: var(--gutter);
+  }
+  .bench button {
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .bench > img {
+    padding: 18px 4vw 92px;
+  }
+  .bench .caption {
+    bottom: 2%;
+  }
+  .curator {
+    padding: 24px var(--gutter) 44px;
+  }
+  .choices {
+    margin: 16px 0;
+  }
+  .choices button {
+    font-size: 32px;
+  }
+  .curator .archiveLink {
+    margin-top: 18px;
+  }
+  .industry .workshop > div,
+  .panorama a > div {
+    position: relative;
+    inset: auto;
+    padding: 22px var(--gutter) 32px;
+  }
+  .panorama a,
+  .workshop {
+    background: #172b38;
+  }
+  .panorama a:after,
+  .workshop:after {
+    display: none;
+  }
+  .panorama img {
+    aspect-ratio: 1.2;
+    object-position: 75% center;
+  }
+  .workshop img {
+    aspect-ratio: 1.2;
+    object-position: 42% center;
+  }
+  .plant {
+    grid-template-columns: 42% 1fr;
+    gap: 5%;
+    padding: 42px var(--gutter);
+  }
+  .plant figure {
+    margin: 0;
+    grid-area: 1/1;
+  }
+  .plant p {
+    font-size: 14px;
+  }
+  .plant figcaption {
+    font-size: 10px;
+  }
+  .clients {
+    padding-block: 44px;
+  }
+  .clients a {
+    width: 33.33%;
+    padding: 4vw;
+  }
+  .clients img {
+    height: 13vw;
+  }
+  .clients span {
+    font-size: 16px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .openingName {
+    top: 46%;
+  }
+  .openingName h1 {
+    font-size: 13svh;
+  }
+  .chapter p {
+    font-size: 12px;
+    margin-top: 3px;
+    max-width: 56ch;
+  }
+  .chapterBar {
+    bottom: 3svh;
+  }
+  .buildingLink {
+    font-size: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    height: auto;
+  }
+  .journeyFrame {
+    position: relative;
+  }
+  .staticStory {
+    display: grid;
+    gap: 16px;
+    padding: 32px var(--gutter);
+    max-width: 68ch;
+  }
+  .staticStory a {
+    text-decoration: underline;
+  }
+}
+
+.brick:before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(#0806058c, transparent 16%);
+  pointer-events: none;
+}
+.lines {
+  mask-image: linear-gradient(#000 70%, transparent 92%);
+}
+.graphite:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 72%, #f6f3eadb 98%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .graphite,
+  .elevation,
+  .lines,
+  .distance,
+  .brick video {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .choices button {
+    min-height: 48px;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .brick video,
+  .brick img {
+    object-position: 58% 58%;
+  }
+}
+
+@media (min-width: 851px) {
+  .lightTools {
+    left: auto;
+    right: 5%;
+    top: auto;
+    bottom: 8%;
+  }
+  .bench .caption {
+    left: 8%;
+    right: auto;
+  }
+}

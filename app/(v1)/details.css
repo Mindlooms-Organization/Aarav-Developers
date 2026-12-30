@@ -1,0 +1,94 @@
+.mast {
+  padding-inline: var(--edge);
+  border: 0;
+  box-shadow: 0 1px 0 #172b3812;
+}
+.topLinks {
+  position: relative;
+  isolation: isolate;
+  background: #f1f4f6;
+  justify-self: start;
+  padding: 4px;
+  border-radius: 30px;
+  gap: 0;
+}
+.topLinks a {
+  padding: 11px clamp(12px, 1.4vw, 33px);
+  line-height: 1.4;
+  border-radius: 30px;
+}
+.navPointer {
+  position: absolute;
+  inset: 4px auto 4px 0;
+  border-radius: 30px;
+  background: #d4eaff;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.navEnd {
+  display: flex;
+  gap: clamp(18px, 2.2vw, 46px);
+  align-items: center;
+  justify-self: end;
+  font-size: clamp(14px, 1vw, 20px);
+}
+.navEnd a {
+  padding: 12px 0;
+}
+.navEnd a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.navEnd .enquire {
+  padding: 5px 5px 5px 20px;
+  gap: 14px;
+}
+.navEnd .enquire span {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--sky);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  transition: transform 0.35s var(--ease);
+}
+.navEnd .enquire:hover span {
+  transform: rotate(45deg);
+}
+.mast > a {
+  position: relative;
+  transition: transform 0.35s var(--ease);
+}
+.mast > a:hover {
+  transform: scale(1.08);
+}
+@media (max-width: 950px) {
+  .navEnd a {
+    display: none;
+  }
+  .navEnd .enquire {
+    gap: 8px;
+    padding-left: 14px;
+  }
+  .navEnd .enquire span {
+    width: 32px;
+    height: 32px;
+  }
+  .mast .toggle {
+    justify-self: start;
+    background: #f1f4f6;
+    padding: 0 14px;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 370px) {
+  .navEnd .enquire {
+    padding: 10px 14px;
+  }
+  .navEnd .enquire span {
+    display: none;
+  }
+}

@@ -1,0 +1,393 @@
+﻿.origins,
+.works,
+.inheritance,
+.practice,
+.scale,
+.clients {
+  padding: clamp(86px, 10vw, 270px) var(--gutter);
+}
+.origins,
+.scale {
+  color: var(--paper);
+  background: var(--ink);
+}
+.origins > .eyebrow,
+.clients h2 {
+  text-align: center;
+}
+.statement {
+  font-size: clamp(45px, 6.6vw, 160px);
+  max-width: 21ch;
+  margin: 0.75em auto 1em;
+  text-align: center;
+  line-height: 1.06;
+}
+.statement span:nth-child(-n + 2),
+.statement span:nth-last-child(-n + 3) {
+  font-style: italic;
+  color: #ddc7a6;
+}
+.pair {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.pair img:first-child {
+  width: 35%;
+  height: 45vw;
+  border-radius: 4% 68% 4% 4%;
+}
+.pair img:last-child {
+  margin: 0 0 5vw -5%;
+  width: 48%;
+  height: 32vw;
+  border-radius: 60% 4% 4% 4%;
+}
+.introCopy {
+  display: flex;
+  justify-content: space-between;
+  width: 78%;
+  margin: 26px auto 0;
+  gap: 22px;
+}
+.introCopy small {
+  font-size: 12px;
+}
+.introCopy p,
+.inheritance p,
+.practice figcaption p {
+  font-size: clamp(16px, 1.31vw, 24px);
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+.introCopy p {
+  width: 52%;
+}
+.worksHead,
+.workCopy,
+.practice figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.works h2,
+.clients h2,
+.inheritance h2 {
+  font-size: clamp(60px, 9vw, 230px);
+  line-height: 0.95;
+}
+.worksHead {
+  margin-bottom: 5vw;
+  align-items: end;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 13px;
+  border-bottom: 1px solid;
+  transition: letter-spacing 0.4s;
+}
+.action:hover {
+  letter-spacing: 0.19em;
+}
+.plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw 7vw;
+  margin-bottom: 5vw;
+}
+.plate a {
+  display: block;
+}
+.exposure {
+  height: 30vw;
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0% round 0%);
+}
+.exposure img {
+  transition: transform 1s var(--ease);
+}
+.plate a:hover img {
+  transform: scale(1.035);
+}
+.workCopy,
+.practice figcaption {
+  display: block;
+  padding-top: 22px;
+}
+.workCopy h3 {
+  font-size: clamp(42px, 4.4vw, 108px);
+  margin: 10px 0 14px;
+}
+.workCopy h3 span {
+  font: 0.5em Arial;
+  vertical-align: middle;
+}
+.workCopy p {
+  font-size: clamp(14px, 1.1vw, 24px);
+}
+.workCopy .folio {
+  margin-top: 8px;
+  color: #535e57;
+}
+.scene1 {
+  grid-column: 1/-1;
+}
+.scene1 .exposure {
+  height: 49vw;
+}
+.scene1 h3 {
+  font-size: clamp(52px, 6.5vw, 152px);
+}
+.scene14 {
+  align-self: center;
+}
+.scene21 .exposure {
+  height: 55vw;
+}
+.scene9 .exposure {
+  height: 36vw;
+}
+.scene3 {
+  margin: 9vw 0 0 -4vw;
+}
+.works > .action {
+  display: flex;
+  width: fit-content;
+  margin: auto;
+}
+.inheritance,
+.practice {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+}
+.inheritance {
+  background: var(--stone);
+  padding-left: 0;
+}
+.inheritance h2 {
+  margin: 0.32em 0;
+}
+.inheritance h2 em {
+  display: block;
+}
+.inheritance .action,
+.practice .action {
+  margin-top: 32px;
+}
+.material {
+  position: relative;
+}
+.material video {
+  width: 100%;
+  height: 49vw;
+  object-fit: cover;
+  border-radius: 0 48% 0 0;
+}
+.material button {
+  position: absolute;
+  bottom: 52px;
+  right: 20px;
+  border: 1px solid white;
+  background: #172b38aa;
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.material .folio {
+  margin: 12px 0 0 var(--gutter);
+}
+.practice h2 {
+  margin-bottom: 36px;
+}
+.practice button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  font: 400 clamp(36px, 4vw, 100px)/1.15 var(--serif);
+  letter-spacing: -0.025em;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.practice button span {
+  font: 24px Arial;
+  opacity: 0;
+}
+.practice button[aria-pressed="true"] {
+  color: #785d37;
+  font-style: italic;
+}
+.practice button[aria-pressed="true"] span {
+  opacity: 1;
+}
+.practice .example {
+  width: 100%;
+  height: 37vw;
+  border-radius: 50% 50% 0 0;
+  animation: clear 0.65s;
+}
+.practice figcaption p {
+  margin-top: 14px;
+  min-height: 6.3em;
+}
+.scale a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 3vw 0;
+  border-bottom: 1px solid #fff4;
+}
+.scale a span {
+  font: 400 10vw/1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.scale a em {
+  color: #d2b693;
+}
+.scale p {
+  width: 32%;
+  font-size: clamp(16px, 1.3vw, 25px);
+}
+.scale a:hover p {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.clients > div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 5vw;
+  row-gap: 2vw;
+}
+.clients a {
+  width: 16.66%;
+  padding: 2vw;
+  position: relative;
+}
+.clients img {
+  width: 100%;
+  height: 5.5vw;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: opacity 0.3s;
+}
+.clients span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 24px var(--serif);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.clients a:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.clients a:is(:hover, :focus-visible) img {
+  opacity: 0;
+}
+@media (max-width: 800px) {
+  .pair img:first-child {
+    width: 50%;
+    height: 76vw;
+  }
+  .pair img:last-child {
+    width: 58%;
+    height: 52vw;
+    margin-left: -10%;
+  }
+  .introCopy,
+  .worksHead,
+  .scale a {
+    display: block;
+    width: 100%;
+  }
+  .introCopy p,
+  .scale p {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .worksHead .action {
+    margin-top: 20px;
+  }
+  .plates,
+  .inheritance,
+  .practice {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .plates {
+    margin: 32px 0;
+  }
+  .scene3 {
+    margin: 0;
+  }
+  .plate .exposure {
+    height: 66vw;
+  }
+  .scene21 .exposure {
+    height: 110vw;
+  }
+  .scene1 .exposure {
+    height: 84vw;
+  }
+  .scene1 img {
+    object-position: 75% center;
+  }
+  .inheritance {
+    padding-left: var(--gutter);
+  }
+  .material video {
+    height: 96vw;
+  }
+  .material .folio {
+    margin-left: 0;
+  }
+  .practice {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .practice button {
+    font-size: clamp(28px, 6vw, 42px);
+    padding: 10px 0;
+  }
+  .practice h2 {
+    margin-bottom: 10px;
+  }
+  .practice .example {
+    height: 49vw;
+    border-radius: 48% 0 0;
+  }
+  .practice figcaption {
+    padding-top: 10px;
+  }
+  .practice figcaption p {
+    font-size: 14px;
+    min-height: 5em;
+  }
+  .scale a span {
+    font-size: 18vw;
+  }
+  .scale a {
+    padding: 30px 0;
+  }
+  .clients a {
+    width: 33.33%;
+    padding: 4vw;
+  }
+  .clients img {
+    height: 13vw;
+  }
+  .clients span {
+    font-size: 17px;
+  }
+}

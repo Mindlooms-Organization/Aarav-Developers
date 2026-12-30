@@ -1,0 +1,151 @@
+﻿.inner,
+.privacyPage {
+  padding: clamp(135px, 12vw, 320px) var(--gutter) 10vw;
+}
+.inner h1,
+.privacyPage h1 {
+  font-size: clamp(75px, 12vw, 280px);
+  line-height: 0.94;
+  margin: 0.24em 0 0.52em;
+}
+.inner h2 {
+  font-size: clamp(44px, 5.5vw, 130px);
+  margin: 0.3em 0;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+}
+.story figure {
+  position: sticky;
+  top: 106px;
+  align-self: start;
+}
+.story img {
+  width: 100%;
+  height: min(56vw, 73svh);
+  border-radius: 48% 4% 0 0;
+  margin-bottom: 14px;
+}
+.story section {
+  padding: 5vw 0;
+  border-bottom: 1px solid var(--rule);
+}
+.story section:first-child {
+  padding-top: 1vw;
+}
+.inner p,
+.privacyPage p,
+.inner dl {
+  font-size: clamp(16px, 1.36vw, 26px);
+  max-width: 58ch;
+  margin-bottom: 1.4em;
+}
+.inner details {
+  border-bottom: 1px solid var(--rule);
+}
+.inner summary,
+.listing h3,
+.privacySection h2 {
+  font: 400 clamp(31px, 3.1vw, 84px)/1.1 var(--serif);
+}
+.inner summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+  padding: 22px 0;
+  list-style: none;
+}
+.inner summary::-webkit-details-marker {
+  display: none;
+}
+.inner summary:after {
+  content: "+";
+  font: 26px Arial;
+}
+.inner details[open] summary:after {
+  content: "−";
+}
+.listing,
+.privacyBody {
+  margin: 9vw 0 4vw;
+  padding-top: 4vw;
+  border-top: 1px solid var(--rule);
+}
+.listing h2 {
+  margin-bottom: 0.7em;
+  font-size: clamp(52px, 7vw, 175px);
+}
+.listing > div,
+.privacySection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-bottom: 1px solid var(--rule);
+  padding: 2vw 0;
+}
+.listing dl div,
+.privacyMetaList div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.reach a {
+  font: 400 clamp(36px, 4.6vw, 104px)/1.08 var(--serif);
+  display: block;
+  width: fit-content;
+}
+.reach address p {
+  margin-top: 26px;
+  max-width: 33ch;
+}
+.reach a:hover,
+.privacyPage a {
+  text-decoration: underline;
+}
+.privacySection {
+  grid-template-columns: 10% 1fr;
+}
+.privacySection h2,
+.privacyContactBox span {
+  display: block;
+  margin-bottom: 16px;
+}
+.privacyMetaList {
+  max-width: 520px;
+}
+@media (max-width: 800px) {
+  .story,
+  .listing > div {
+    grid-template-columns: 1fr;
+  }
+  .story figure {
+    position: relative;
+    top: auto;
+  }
+  .story section,
+  .listing > div,
+  .privacySection {
+    padding: 32px 0;
+  }
+  .inner,
+  .privacyPage {
+    padding-bottom: 80px;
+  }
+  .inner h1 {
+    font-size: 18vw;
+  }
+  .privacySection {
+    display: block;
+  }
+  .listing {
+    margin-top: 60px;
+  }
+  .inner summary {
+    font-size: 30px;
+  }
+}
